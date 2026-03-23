@@ -12,9 +12,9 @@ class CartsController < ApplicationController
     cart_item.quantity = (cart_item.quantity || 0) + 1
 
     if cart_item.save
-      flash[:notice] = 'Produto adicionado ao carrinho.'
+      flash[:notice] = "Produto adicionado ao carrinho."
     else
-      flash[:alert] = 'Erro ao adicionar produto.'
+      flash[:alert] = "Erro ao adicionar produto."
     end
 
     load_cart_data
@@ -22,8 +22,8 @@ class CartsController < ApplicationController
       format.html { redirect_to products_path }
       format.turbo_stream do
         render turbo_stream: [
-          turbo_stream.update('cart-sidebar', partial: 'carts/sidebar'),
-          turbo_stream.replace('recipeModalWrapper', partial: 'carts/recipe_modal', locals: { recipe_suggestions: @recipe_suggestions })
+          turbo_stream.update("cart-sidebar", partial: "carts/sidebar"),
+          turbo_stream.replace("recipeModalWrapper", partial: "carts/recipe_modal", locals: { recipe_suggestions: @recipe_suggestions })
         ]
       end
     end
@@ -45,8 +45,8 @@ class CartsController < ApplicationController
     respond_to do |format|
       format.turbo_stream do
         render turbo_stream: [
-          turbo_stream.update('cart-sidebar', partial: 'carts/sidebar'),
-          turbo_stream.replace('recipeModalWrapper', partial: 'carts/recipe_modal', locals: { recipe_suggestions: @recipe_suggestions })
+          turbo_stream.update("cart-sidebar", partial: "carts/sidebar"),
+          turbo_stream.replace("recipeModalWrapper", partial: "carts/recipe_modal", locals: { recipe_suggestions: @recipe_suggestions })
         ]
       end
     end
@@ -62,8 +62,8 @@ class CartsController < ApplicationController
     respond_to do |format|
       format.turbo_stream do
         render turbo_stream: [
-          turbo_stream.update('cart-sidebar', partial: 'carts/sidebar'),
-          turbo_stream.replace('recipeModalWrapper', partial: 'carts/recipe_modal', locals: { recipe_suggestions: @recipe_suggestions })
+          turbo_stream.update("cart-sidebar", partial: "carts/sidebar"),
+          turbo_stream.replace("recipeModalWrapper", partial: "carts/recipe_modal", locals: { recipe_suggestions: @recipe_suggestions })
         ]
       end
     end
@@ -76,7 +76,7 @@ class CartsController < ApplicationController
 
     load_cart_data
     respond_to do |format|
-      format.turbo_stream { render turbo_stream: turbo_stream.update('cart-sidebar', partial: 'carts/sidebar') }
+      format.turbo_stream { render turbo_stream: turbo_stream.update("cart-sidebar", partial: "carts/sidebar") }
     end
   end
 
@@ -86,11 +86,11 @@ class CartsController < ApplicationController
 
     load_cart_data
     respond_to do |format|
-      format.html { redirect_to products_path, notice: 'Carrinho limpo.' }
+      format.html { redirect_to products_path, notice: "Carrinho limpo." }
       format.turbo_stream do
         render turbo_stream: [
-          turbo_stream.update('cart-sidebar', partial: 'carts/sidebar'),
-          turbo_stream.replace('recipeModalWrapper', partial: 'carts/recipe_modal', locals: { recipe_suggestions: @recipe_suggestions })
+          turbo_stream.update("cart-sidebar", partial: "carts/sidebar"),
+          turbo_stream.replace("recipeModalWrapper", partial: "carts/recipe_modal", locals: { recipe_suggestions: @recipe_suggestions })
         ]
       end
     end

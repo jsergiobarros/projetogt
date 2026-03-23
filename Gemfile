@@ -30,9 +30,9 @@ gem "tzinfo-data", platforms: %i[ windows jruby ]
 
 gem "devise"
 gem "ruby-openai"
-gem 'bootstrap', '~> 5.3'
-gem 'sassc-rails'
-gem 'dotenv-rails', groups: [:development, :test]
+gem "bootstrap", "~> 5.3"
+gem "sassc-rails"
+gem "dotenv-rails", groups: [ :development, :test ]
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
 
