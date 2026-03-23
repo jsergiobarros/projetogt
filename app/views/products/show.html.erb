@@ -1,0 +1,17 @@
+<div class="row">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-body">
+        <h1 class="card-title"><%= @product.name %></h1>
+        <p class="card-text"><%= @product.description %></p>
+        <p class="card-text"><small class="text-muted">Categoria: <%= @product.category %></small></p>
+        <p class="card-text fw-bold fs-4">R$ <%= number_to_currency(@product.price, unit: 'R$', separator: ',', delimiter: '.') %></p>
+        <%= link_to 'Adicionar ao Carrinho', cart_add_item_path(product_id: @product.id), data: { turbo_method: :post }, class: 'btn btn-primary btn-lg' %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mt-4">
+  <%= link_to 'Voltar aos Produtos', products_path, class: 'btn btn-secondary' %>
+</div>

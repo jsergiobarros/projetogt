@@ -1,0 +1,60 @@
+<h1 class="mb-4">Seu Carrinho</h1>
+
+<% if @cart_items.any? %>
+  <div class="card mb-4">
+    <div class="card-body">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Produto</th>
+            <th>Quantidade</th>
+            <th>Preço Unitário</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @cart_items.each do |item| %>
+            <tr>
+              <td><%= item.product.name %></td>
+              <td><%= item.quantity %></td>
+              <td>R$ <%= number_to_currency(item.product.price) %></td>
+              <td>R$ <%= number_to_currency(item.total_price) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+      <div class="text-end">
+        <h4>Total: R$ <%= number_to_currency(@cart.total_price) %></h4>
+      </div>
+    </div>
+  </div>
+<% else %>
+  <div class="alert alert-info">
+    Seu carrinho está vazio.
+  </div>
+<% end %>
+
+<% if @recommendations.any? %>
+  <div class="card">
+    <div class="card-header">
+      <h2 class="h5 mb-0">Recomendações</h2>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <% @recommendations.each do |rec| %>
+          <div class="col-md-4 mb-3">
+            <div class="card h-100">
+              <div class="card-body">
+                <p class="card-text"><%= rec %></p>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+<% end %>
+
+<div class="mt-4">
+  <%= link_to 'Continuar Comprando', products_path, class: 'btn btn-primary' %>
+</div>

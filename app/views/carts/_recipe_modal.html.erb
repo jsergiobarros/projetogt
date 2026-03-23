@@ -1,0 +1,45 @@
+<div id="recipeModalWrapper">
+  <div class="modal" id="recipeModal" tabindex="-1" aria-labelledby="recipeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recipeModalLabel">Receitas sugeridas</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <% if recipe_suggestions.present? && recipe_suggestions.any? %>
+            <% recipe_suggestions.each_with_index do |recipe, index| %>
+              <div class="mb-4">
+                <h5><%= index + 1 %>. <%= recipe['name'] || recipe[:name] %></h5>
+                <% ingredients = recipe['ingredients'] || recipe[:ingredients] %>
+                <% instructions = recipe['instructions'] || recipe[:instructions] %>
+
+                <% if ingredients.present? %>
+                  <h6>Ingredientes</h6>
+                  <ul>
+                    <% ingredients.each do |ingredient| %>
+                      <li><%= ingredient %></li>
+                    <% end %>
+                  </ul>
+                <% end %>
+
+                <% if instructions.present? %>
+                  <h6>Modo de preparo</h6>
+                  <p><%= instructions %></p>
+                <% end %>
+              </div>
+              <% if index < recipe_suggestions.size - 1 %>
+                <hr>
+              <% end %>
+            <% end %>
+          <% else %>
+            <p>Nenhuma receita recomendada disponível no momento. Adicione itens ao carrinho para gerar sugestões.</p>
+          <% end %>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
